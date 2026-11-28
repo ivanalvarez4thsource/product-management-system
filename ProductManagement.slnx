@@ -7,6 +7,7 @@
     <Project Path="src/ProductManagement.Products.Api/ProductManagement.Products.Api.csproj" />
   </Folder>
   <Folder Name="/tests/">
+    <Project Path="tests/ProductManagement.Application.UnitTests/ProductManagement.Application.UnitTests.csproj" />
     <Project Path="tests/ProductManagement.Domain.UnitTests/ProductManagement.Domain.UnitTests.csproj" />
   </Folder>
 </Solution>
