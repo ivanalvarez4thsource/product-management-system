@@ -9,5 +9,6 @@
   <Folder Name="/tests/">
     <Project Path="tests/ProductManagement.Application.UnitTests/ProductManagement.Application.UnitTests.csproj" />
     <Project Path="tests/ProductManagement.Domain.UnitTests/ProductManagement.Domain.UnitTests.csproj" />
+    <Project Path="tests/ProductManagement.Infrastructure.IntegrationTests/ProductManagement.Infrastructure.IntegrationTests.csproj" />
   </Folder>
 </Solution>
