@@ -20,6 +20,7 @@ public static class DependencyInjection
 
         services.AddSingleton(new SqlConnectionFactory(connectionString));
         services.AddScoped<IUserRepository, UserRepository>();
+        services.AddScoped<IProductRepository, ProductRepository>();
         services.AddSingleton<IPasswordHasher, MicrosoftPasswordHasher>();
         services.Configure<JwtOptions>(configuration.GetSection(JwtOptions.SectionName));
         services.AddSingleton<ITokenService, JwtTokenService>();

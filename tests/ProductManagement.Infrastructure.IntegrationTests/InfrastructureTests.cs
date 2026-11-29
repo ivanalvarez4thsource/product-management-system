@@ -45,6 +45,32 @@ public sealed class InfrastructureTests
         Assert.False(passwordHasher.VerifyPassword("wrong-password", hash));
     }
 
+    [Fact]
+    public async Task product_is_persisted_retrieved_updated_and_deleted()
+    {
+        var connectionString = Environment.GetEnvironmentVariable("ConnectionStrings__ProductManagement")
+            ?? throw new InvalidOperationException("Set ConnectionStrings__ProductManagement to run Infrastructure integration tests.");
+        var factory = new SqlConnectionFactory(connectionString);
+        var repository = new ProductRepository(factory);
+        var product = new Product($"Product-{Guid.NewGuid():N}", "Integration test", 19.95m, 7);
+
+        await repository.AddAsync(product);
+        var retrieved = await repository.GetByIdAsync(product.Id);
+        Assert.NotNull(retrieved);
+        Assert.Equal(product.Name, retrieved.Name);
+
+        retrieved.Update("Updated product", "Updated", 24.50m, 3);
+        await repository.UpdateAsync(retrieved);
+
+        var updated = await repository.GetByIdAsync(product.Id);
+        Assert.NotNull(updated);
+        Assert.Equal("Updated product", updated.Name);
+        Assert.Equal(24.50m, updated.Price);
+
+        Assert.True(await repository.DeleteAsync(product.Id));
+        Assert.Null(await repository.GetByIdAsync(product.Id));
+    }
+
     private static async Task<TestDatabaseScope> CreateTestDatabaseScopeAsync()
     {
         var connectionString = Environment.GetEnvironmentVariable("ConnectionStrings__ProductManagement")
