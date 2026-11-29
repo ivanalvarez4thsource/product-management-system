@@ -23,6 +23,7 @@ export class ProductsComponent implements OnInit {
   readonly message = signal<string | null>(null);
   readonly error = signal<string | null>(null);
   readonly editingId = signal<string | null>(null);
+  readonly formOpen = signal(false);
   readonly deletingProduct = signal<Product | null>(null);
   readonly session = this.auth.session;
 
@@ -52,16 +53,32 @@ export class ProductsComponent implements OnInit {
 
   openCreate(): void {
     this.editingId.set(null);
+    this.formOpen.set(true);
     this.form.reset({ name: '', description: '', price: 0, stock: 0 });
+    queueMicrotask(() => {
+      const form = document.getElementById('product-form');
+      if (typeof form?.scrollIntoView === 'function') {
+        form.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+      document.getElementById('name')?.focus();
+    });
   }
 
   openEdit(product: Product): void {
     this.editingId.set(product.id);
+    this.formOpen.set(true);
     this.form.reset({
       name: product.name,
       description: product.description ?? '',
       price: product.price,
       stock: product.stock
+    });
+    queueMicrotask(() => {
+      const form = document.getElementById('product-form');
+      if (typeof form?.scrollIntoView === 'function') {
+        form.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+      document.getElementById('name')?.focus();
     });
   }
 
@@ -87,7 +104,7 @@ export class ProductsComponent implements OnInit {
     operation.subscribe({
       next: () => {
         this.message.set(id ? 'Product updated successfully.' : 'Product created successfully.');
-        this.openCreate();
+        this.closeForm();
         this.load();
       },
       error: error => this.error.set(error.status === 400
@@ -119,6 +136,11 @@ export class ProductsComponent implements OnInit {
         this.error.set('The product could not be deleted.');
       }
     });
+  }
+
+  closeForm(): void {
+    this.formOpen.set(false);
+    this.editingId.set(null);
   }
 
   logout(): void {

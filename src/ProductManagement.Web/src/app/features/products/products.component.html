@@ -29,10 +29,11 @@
       <div class="loading" role="status">Loading products...</div>
     } @else if (products().length === 0) {
       <section class="empty-state">
-        <div class="empty-icon">□</div>
+        <div class="empty-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" role="img"><path d="M12 3v18M3 12h18" /></svg>
+        </div>
         <h2>No products yet</h2>
-        <p>Create your first product to start the catalog.</p>
-        <button type="button" class="button primary" (click)="openCreate()">Create product</button>
+        <p>Create your first product with the New product button above.</p>
       </section>
     } @else {
       <section class="table-card">
@@ -59,23 +60,25 @@
       </section>
     }
 
-    <section class="form-card" aria-labelledby="product-form-title">
-      <div class="form-heading">
-        <div><p class="eyebrow">Product details</p><h2 id="product-form-title">{{ editingId() ? 'Edit product' : 'Create product' }}</h2></div>
-      </div>
-      <form [formGroup]="form" (ngSubmit)="save()" novalidate>
-        <div class="field-grid">
-          <div class="field"><label for="name">Name</label><input id="name" formControlName="name" maxlength="100" /><small>Required, up to 100 characters.</small></div>
-          <div class="field"><label for="price">Price</label><input id="price" type="number" min="0.01" step="0.01" formControlName="price" /><small>Must be greater than zero.</small></div>
-          <div class="field"><label for="stock">Stock</label><input id="stock" type="number" min="0" step="1" formControlName="stock" /><small>Must be a non-negative integer.</small></div>
-          <div class="field full"><label for="description">Description</label><textarea id="description" rows="3" maxlength="2000" formControlName="description"></textarea></div>
+    @if (formOpen()) {
+      <section class="form-card" id="product-form" aria-labelledby="product-form-title">
+        <div class="form-heading">
+          <div><p class="eyebrow">Product details</p><h2 id="product-form-title">{{ editingId() ? 'Edit product' : 'Create product' }}</h2></div>
         </div>
-        <div class="form-actions">
-          @if (editingId()) { <button type="button" class="button secondary" (click)="openCreate()">Cancel</button> }
-          <button type="submit" class="button primary">{{ editingId() ? 'Save changes' : 'Create product' }}</button>
-        </div>
-      </form>
-    </section>
+        <form [formGroup]="form" (ngSubmit)="save()" novalidate>
+          <div class="field-grid">
+            <div class="field"><label for="name">Name</label><input id="name" formControlName="name" maxlength="100" /><small>Required, up to 100 characters.</small></div>
+            <div class="field"><label for="price">Price</label><input id="price" type="number" min="0.01" step="0.01" formControlName="price" /><small>Must be greater than zero.</small></div>
+            <div class="field"><label for="stock">Stock</label><input id="stock" type="number" min="0" step="1" formControlName="stock" /><small>Must be a non-negative integer.</small></div>
+            <div class="field full"><label for="description">Description</label><textarea id="description" rows="3" maxlength="2000" formControlName="description"></textarea></div>
+          </div>
+          <div class="form-actions">
+            @if (editingId()) { <button type="button" class="button secondary" (click)="closeForm()">Cancel</button> }
+            <button type="submit" class="button primary">{{ editingId() ? 'Save changes' : 'Create product' }}</button>
+          </div>
+        </form>
+      </section>
+    }
   </main>
 
   @if (deletingProduct()) {
