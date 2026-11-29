@@ -55,13 +55,13 @@ export class ProductsComponent implements OnInit {
     this.editingId.set(null);
     this.formOpen.set(true);
     this.form.reset({ name: '', description: '', price: 0, stock: 0 });
-    queueMicrotask(() => {
+    setTimeout(() => {
       const form = document.getElementById('product-form');
       if (typeof form?.scrollIntoView === 'function') {
         form.scrollIntoView({ behavior: 'smooth', block: 'start' });
       }
       document.getElementById('name')?.focus();
-    });
+    }, 0);
   }
 
   openEdit(product: Product): void {
@@ -73,13 +73,13 @@ export class ProductsComponent implements OnInit {
       price: product.price,
       stock: product.stock
     });
-    queueMicrotask(() => {
+    setTimeout(() => {
       const form = document.getElementById('product-form');
       if (typeof form?.scrollIntoView === 'function') {
         form.scrollIntoView({ behavior: 'smooth', block: 'start' });
       }
       document.getElementById('name')?.focus();
-    });
+    }, 0);
   }
 
   save(): void {

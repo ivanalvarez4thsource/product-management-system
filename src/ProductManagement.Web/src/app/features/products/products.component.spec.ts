@@ -60,4 +60,30 @@ describe('ProductsComponent catalog controls', () => {
     expect(component.formOpen()).toBe(false);
     expect(component.editingId()).toBeNull();
   });
+
+  it('opens Edit on the first click and loads the selected product', () => {
+    const product = {
+      id: '00000000-0000-0000-0000-000000000123',
+      name: 'Keyboard',
+      description: 'Mechanical',
+      price: 25,
+      stock: 4,
+      createdAt: new Date().toISOString()
+    };
+
+    component.loading.set(false);
+    component.products.set([product]);
+    fixture.detectChanges();
+
+    const editButton = Array.from(fixture.nativeElement.querySelectorAll('button') as HTMLButtonElement[])
+      .find(button => button.textContent?.trim() === 'Edit');
+    expect(editButton).toBeDefined();
+    editButton?.click();
+    fixture.detectChanges();
+
+    expect(component.formOpen()).toBe(true);
+    expect(component.editingId()).toBe(product.id);
+    expect(component.form.controls.name.value).toBe(product.name);
+    expect(fixture.nativeElement.querySelector('#product-form')).not.toBeNull();
+  });
 });
