@@ -1,0 +1,29 @@
+<section class="auth-card" aria-labelledby="login-title">
+  <div class="brand-mark">PM</div>
+  <p class="eyebrow">Welcome back</p>
+  <h1 id="login-title">Sign in</h1>
+
+  @if (errorMessage()) {
+    <div class="form-alert" role="alert">{{ errorMessage() }}</div>
+  }
+
+  <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+    <label for="email">Email address</label>
+    <input id="email" type="email" formControlName="email" autocomplete="email" />
+    @if (form.controls.email.touched && form.controls.email.invalid) {
+      <small>Enter a valid email address.</small>
+    }
+
+    <label for="password">Password</label>
+    <input id="password" type="password" formControlName="password" autocomplete="current-password" />
+    @if (form.controls.password.touched && form.controls.password.invalid) {
+      <small>Password is required.</small>
+    }
+
+    <button type="submit" [disabled]="submitting()">
+      {{ submitting() ? 'Signing in...' : 'Sign in' }}
+    </button>
+  </form>
+
+  <p class="auth-link">New to Product Management? <a routerLink="/auth/register">Create an account</a></p>
+</section>

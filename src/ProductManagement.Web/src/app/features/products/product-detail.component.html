@@ -1,0 +1,18 @@
+<main class="detail-page">
+  <a routerLink="/products" class="back-link">← Back to catalog</a>
+  @if (loading()) { <p class="loading">Loading product...</p> }
+  @if (error()) { <section class="error-card" role="alert"><h1>Product unavailable</h1><p>{{ error() }}</p></section> }
+  @if (product(); as item) {
+    <section class="detail-card">
+      <p class="eyebrow">Product details</p>
+      <h1>{{ item.name }}</h1>
+      <p class="description">{{ item.description || 'No description provided.' }}</p>
+      <dl>
+        <div><dt>Price</dt><dd>{{ item.price | currency:'USD':'symbol':'1.2-2' }}</dd></div>
+        <div><dt>Stock</dt><dd>{{ item.stock }} units</dd></div>
+        <div><dt>Created</dt><dd>{{ item.createdAt | date:'medium' }}</dd></div>
+        <div><dt>Product ID</dt><dd class="uuid">{{ item.id }}</dd></div>
+      </dl>
+    </section>
+  }
+</main>

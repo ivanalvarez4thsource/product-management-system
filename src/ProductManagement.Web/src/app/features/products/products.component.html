@@ -1,0 +1,90 @@
+<div class="app-shell">
+  <header class="topbar">
+    <a class="brand" routerLink="/products"><span>PM</span><strong>Product Management</strong></a>
+    <div class="user-menu">
+      <span>{{ session()?.name }}</span>
+      <button type="button" class="button secondary" (click)="logout()">Sign out</button>
+    </div>
+  </header>
+
+  <main class="main-content">
+    <div class="page-heading">
+      <div>
+        <p class="eyebrow">Catalog</p>
+        <h1>Products</h1>
+      </div>
+      <button type="button" class="button primary" (click)="openCreate()">+ New product</button>
+    </div>
+
+    <app-notification [message]="message()" tone="success" />
+    <app-notification [message]="error()" tone="error" />
+
+    <section class="summary-grid" aria-label="Catalog summary">
+      <article><span>Products</span><strong>{{ products().length }}</strong></article>
+      <article><span>Units in stock</span><strong>{{ totalUnits() }}</strong></article>
+      <article><span>Inventory value</span><strong>{{ inventoryValue() | currency:'USD':'symbol':'1.2-2' }}</strong></article>
+    </section>
+
+    @if (loading()) {
+      <div class="loading" role="status">Loading products...</div>
+    } @else if (products().length === 0) {
+      <section class="empty-state">
+        <div class="empty-icon">□</div>
+        <h2>No products yet</h2>
+        <p>Create your first product to start the catalog.</p>
+        <button type="button" class="button primary" (click)="openCreate()">Create product</button>
+      </section>
+    } @else {
+      <section class="table-card">
+        <div class="table-header"><h2>Product catalog</h2></div>
+        <div class="table-scroll">
+          <table>
+            <thead><tr><th>Name</th><th>Description</th><th>Price</th><th>Stock</th><th><span class="sr-only">Actions</span></th></tr></thead>
+            <tbody>
+              @for (product of products(); track product.id) {
+                <tr>
+                  <td><a [routerLink]="['/products', product.id]" class="product-name">{{ product.name }}</a></td>
+                  <td>{{ product.description || '—' }}</td>
+                  <td>{{ product.price | currency:'USD':'symbol':'1.2-2' }}</td>
+                  <td><span class="stock" [class.low]="product.stock < 5">{{ product.stock }}</span></td>
+                  <td class="actions">
+                    <button type="button" class="button text" (click)="openEdit(product)">Edit</button>
+                    <button type="button" class="button danger" (click)="confirmDelete(product)">Delete</button>
+                  </td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      </section>
+    }
+
+    <section class="form-card" aria-labelledby="product-form-title">
+      <div class="form-heading">
+        <div><p class="eyebrow">Product details</p><h2 id="product-form-title">{{ editingId() ? 'Edit product' : 'Create product' }}</h2></div>
+      </div>
+      <form [formGroup]="form" (ngSubmit)="save()" novalidate>
+        <div class="field-grid">
+          <div class="field"><label for="name">Name</label><input id="name" formControlName="name" maxlength="100" /><small>Required, up to 100 characters.</small></div>
+          <div class="field"><label for="price">Price</label><input id="price" type="number" min="0.01" step="0.01" formControlName="price" /><small>Must be greater than zero.</small></div>
+          <div class="field"><label for="stock">Stock</label><input id="stock" type="number" min="0" step="1" formControlName="stock" /><small>Must be a non-negative integer.</small></div>
+          <div class="field full"><label for="description">Description</label><textarea id="description" rows="3" maxlength="2000" formControlName="description"></textarea></div>
+        </div>
+        <div class="form-actions">
+          @if (editingId()) { <button type="button" class="button secondary" (click)="openCreate()">Cancel</button> }
+          <button type="submit" class="button primary">{{ editingId() ? 'Save changes' : 'Create product' }}</button>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  @if (deletingProduct()) {
+    <div class="dialog-backdrop" role="presentation">
+      <section class="dialog" role="dialog" aria-modal="true" aria-labelledby="delete-title">
+        <h2 id="delete-title">Delete product?</h2>
+        <p>“{{ deletingProduct()?.name }}” will be permanently removed.</p>
+        <div class="dialog-actions"><button type="button" class="button secondary" (click)="cancelDelete()">Cancel</button><button type="button" class="button danger-filled" (click)="deleteConfirmed()">Delete</button></div>
+      </section>
+    </div>
+  }
+</div>
