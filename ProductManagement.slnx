@@ -1,0 +1,19 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/ProductManagement.Application/ProductManagement.Application.csproj" />
+    <Project Path="src/ProductManagement.Domain/ProductManagement.Domain.csproj" />
+    <Project Path="src/ProductManagement.Identity.Api/ProductManagement.Identity.Api.csproj" />
+    <Project Path="src/ProductManagement.Infrastructure/ProductManagement.Infrastructure.csproj" />
+    <Project Path="src/ProductManagement.Products.Api/ProductManagement.Products.Api.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/ProductManagement.Application.UnitTests/ProductManagement.Application.UnitTests.csproj" />
+    <Project Path="tests/ProductManagement.Domain.UnitTests/ProductManagement.Domain.UnitTests.csproj" />
+    <Project Path="tests/ProductManagement.Identity.Api.UnitTests/ProductManagement.Identity.Api.UnitTests.csproj" />
+    <Project Path="tests/ProductManagement.Infrastructure.IntegrationTests/ProductManagement.Infrastructure.IntegrationTests.csproj" />
+    <Project Path="tests/ProductManagement.Products.Api.UnitTests/ProductManagement.Products.Api.UnitTests.csproj" />
+  </Folder>
+  <Folder Name="/tools/">
+    <Project Path="tools/ProductManagement.DemoSeeder/ProductManagement.DemoSeeder.csproj" />
+  </Folder>
+</Solution>
